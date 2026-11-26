@@ -323,3 +323,69 @@ Agora os chamados cadastrados e suas alterações de status permanecem salvos no
 - JSON.stringify()
 - Persistência de dados
 - Operador ternário
+
+
+## Etapa: Enviando dados em formato JSON com Node.js
+
+### 1. O que é JSON?
+
+JSON (JavaScript Object Notation) é um formato utilizado para organizar e transmitir dados entre sistemas.
+
+Exemplo de um objeto JavaScript:
+
+```javascript
+const chamado = {
+    id: 1,
+    titulo: "Computador não liga",
+    setor: "Recursos Humanos",
+    status: "Aberto"
+};
+```
+
+### 2. Content-Type: application/json
+
+O cabeçalho informa ao navegador o formato do conteúdo enviado pelo servidor.
+
+```javascript
+res.writeHead(200, {
+    "Content-Type": "application/json; charset=utf-8"
+});
+```
+
+- `application/json`: informa que a resposta está no formato JSON.
+- `charset=utf-8`: define a codificação dos caracteres.
+- `200`: indica que a requisição foi atendida com sucesso.
+
+### 3. JSON.stringify()
+
+O método `JSON.stringify()` transforma um objeto JavaScript em uma representação textual JSON.
+
+```javascript
+res.end(JSON.stringify(chamado));
+```
+
+- `chamado`: objeto que contém os dados.
+- `JSON.stringify()`: converte o objeto em texto JSON.
+- `res.end()`: envia a resposta e encerra a comunicação HTTP.
+
+### 4. Resultado do teste
+
+Acessando `http://localhost:3000/chamados`, o servidor retorna:
+
+```json
+{
+    "id": 1,
+    "titulo": "Computador não liga",
+    "setor": "Recursos Humanos",
+    "status": "Aberto"
+}
+```
+
+### 5. O que foi aprendido?
+
+- Configurar o cabeçalho HTTP para JSON.
+- Entender a diferença entre texto simples e JSON.
+- Converter objetos JavaScript com `JSON.stringify()`.
+- Enviar dados ao navegador usando `res.end()`.
+
+**Resultado:** primeira rota da API retornando um chamado em formato JSON.
