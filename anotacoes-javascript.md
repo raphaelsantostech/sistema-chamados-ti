@@ -389,3 +389,85 @@ Acessando `http://localhost:3000/chamados`, o servidor retorna:
 - Enviar dados ao navegador usando `res.end()`.
 
 **Resultado:** primeira rota da API retornando um chamado em formato JSON.
+
+
+## Trabalhando com arrays de objetos na API
+
+### 1. O que é um array de objetos?
+
+Um array é uma estrutura utilizada para armazenar vários elementos em uma única variável.
+
+Quando armazenamos objetos dentro de um array, podemos organizar vários registros com suas respectivas propriedades.
+
+Exemplo:
+
+```javascript
+const chamados = [
+    {
+        id: 1,
+        titulo: "Computador não liga",
+        setor: "Recursos Humanos",
+        status: "Aberto"
+    },
+    {
+        id: 2,
+        titulo: "Impressora não funciona",
+        setor: "Financeiro",
+        status: "Em andamento"
+    },
+    {
+        id: 3,
+        titulo: "Problema de acesso ao sistema",
+        setor: "Educação",
+        status: "Concluído"
+    }
+];
+```
+
+### 2. Entendendo a estrutura
+
+- `const chamados`: declara a variável que armazenará os registros.
+- `[` e `]`: delimitam o array.
+- `{` e `}`: delimitam cada objeto.
+- A vírgula separa um objeto do outro.
+- Cada objeto representa um chamado com suas próprias informações.
+
+### 3. Retornando vários chamados em JSON
+
+Para enviar os chamados pela API, utilizamos:
+
+```javascript
+res.end(JSON.stringify(chamados));
+```
+
+O método `JSON.stringify()` transforma o array de objetos JavaScript em uma representação de texto no formato JSON.
+
+### 4. Diferença entre objeto e array de objetos
+
+**Objeto único:**
+
+```javascript
+const chamado = {
+    id: 1,
+    titulo: "Computador não liga"
+};
+```
+
+**Array de objetos:**
+
+```javascript
+const chamados = [
+    { id: 1, titulo: "Computador não liga" },
+    { id: 2, titulo: "Impressora não funciona" }
+];
+```
+
+### 5. O que aprendemos nesta etapa?
+
+- Criar um array de objetos.
+- Organizar vários chamados em uma única variável.
+- Utilizar identificadores (`id`) para diferenciar os registros.
+- Retornar vários registros pela API.
+- Utilizar `JSON.stringify()` para converter os dados em JSON.
+
+**Aplicação no projeto:** o endpoint `/chamados` agora retorna uma lista com três chamados, em vez de retornar apenas um objeto.
