@@ -471,3 +471,102 @@ const chamados = [
 - Utilizar `JSON.stringify()` para converter os dados em JSON.
 
 **Aplicação no projeto:** o endpoint `/chamados` agora retorna uma lista com três chamados, em vez de retornar apenas um objeto.
+
+
+## Consultando chamados por ID com Node.js
+
+Nesta etapa, evoluímos nossa API para permitir a consulta de todos os chamados ou de um chamado específico.
+
+### 1. Array de objetos
+
+Criamos um array chamado `chamados`, contendo vários objetos.
+
+Cada objeto representa um chamado e possui:
+- id
+- titulo
+- setor
+- status
+
+O array foi declarado fora do `http.createServer`, permitindo que todas as rotas acessem os mesmos dados.
+
+### 2. Identificando uma rota com startsWith()
+
+Utilizamos:
+
+```javascript
+caminho.startsWith("/chamados/")
+```
+
+Esse método verifica se o endereço começa com `/chamados/`.
+
+### 3. Extraindo o ID com split()
+
+Utilizamos:
+
+```javascript
+const id = Number(caminho.split("/")[2]);
+```
+
+O método `split("/")` divide o endereço em partes.
+
+Exemplo:
+
+`/chamados/2`
+
+Resultado:
+- posição 0: ""
+- posição 1: "chamados"
+- posição 2: "2"
+
+O `Number()` converte o texto "2" em número.
+
+### 4. Localizando um chamado com find()
+
+Utilizamos:
+
+```javascript
+const chamadoEncontrado = chamados.find(
+    (chamado) => chamado.id === id
+);
+```
+
+O método `find()` procura no array o primeiro objeto que atende à condição.
+
+### 5. Verificando se o chamado existe
+
+Utilizamos:
+
+```javascript
+if (chamadoEncontrado) {
+    // Chamado encontrado
+} else {
+    // Chamado não encontrado
+}
+```
+
+Se encontrar o chamado, retornamos os dados em JSON.
+
+Se não encontrar, retornamos o status HTTP 404.
+
+### 6. Códigos de resposta HTTP
+
+- 200: solicitação realizada com sucesso.
+- 404: recurso não encontrado.
+
+### 7. Testes realizados
+
+| Endereço | Resultado |
+|---|---|
+| `/chamados` | Retorna todos os chamados |
+| `/chamados/2` | Retorna o chamado de ID 2 |
+| `/chamados/3` | Retorna o chamado de ID 3 |
+| `/chamados/99` | Retorna "Chamado não encontrado" |
+
+### O que aprendemos
+
+- Trabalhar com arrays de objetos.
+- Compartilhar dados entre rotas.
+- Extrair informações de uma URL.
+- Converter texto em número.
+- Pesquisar registros com `find()`.
+- Retornar respostas HTTP 200 e 404.
