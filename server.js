@@ -1,5 +1,4 @@
-
- // Importa o módulo HTTP do Node.js
+// Importa o módulo HTTP do Node.js
 const http = require("http");
 
 // Lista de chamados
@@ -22,20 +21,31 @@ const chamados = [
     setor: "Educação",
     status: "Concluído",
   },
+  {
+    id: 4,
+    titulo: "Impressora não funciona",
+    setor: "Financeiro",
+    status: "Em andamento",
+  },
 ];
 
 // Cria o servidor
 const servidor = http.createServer((req, res) => {
+
   // Exibe no terminal o endereço solicitado pelo navegador
   console.log("Endereço solicitado:", req.url);
 
   // Extrai o caminho da URL
-  const caminho = new URL(req.url, `http://${req.headers.host}`).pathname;
+  const caminho = new URL(
+    req.url,
+    `http://${req.headers.host}`
+  ).pathname;
 
   console.log("Caminho acessado:", caminho);
+  console.log("Método recebido:", req.method);
 
   // Rota inicial
-  if (caminho === "/") {
+  if (req.method === "GET" && caminho === "/") {
     res.writeHead(200, {
       "Content-Type": "text/plain; charset=utf-8",
     });
@@ -43,15 +53,56 @@ const servidor = http.createServer((req, res) => {
     res.end("API do Sistema de Chamados TI");
 
   // Rota para consultar todos os chamados
-  } else if (caminho === "/chamados") {
+  } else if (req.method === "GET" && caminho === "/chamados") {
     res.writeHead(200, {
       "Content-Type": "application/json; charset=utf-8",
     });
 
-    res.end(JSON.stringify(chamados));
+    res.end(JSON.stringify(chamados, null, 2));
+
+  // Rota para cadastrar um novo chamado
+  } else if (req.method === "POST" && caminho === "/chamados") {
+
+    let corpo = "";
+
+    // Recebe os dados enviados
+    req.on("data", (parte) => {
+      corpo += parte;
+    });
+
+    // Processa os dados recebidos
+    req.on("end", () => {
+      try {
+        const novoChamado = JSON.parse(corpo);
+
+        // Gera o próximo ID automaticamente
+        novoChamado.id = chamados.length > 0
+          ? Math.max(...chamados.map(c => c.id)) + 1
+          : 1;
+
+        // Adiciona o chamado à lista
+        chamados.push(novoChamado);
+
+        res.writeHead(201, {
+          "Content-Type": "application/json; charset=utf-8",
+        });
+
+        res.end(JSON.stringify(novoChamado, null, 2));
+
+      } catch (erro) {
+        res.writeHead(400, {
+          "Content-Type": "text/plain; charset=utf-8",
+        });
+
+        res.end("Dados inválidos");
+      }
+    });
 
   // Rota para consultar um chamado pelo ID
-  } else if (caminho.startsWith("/chamados/")) {
+  } else if (
+    req.method === "GET" &&
+    caminho.startsWith("/chamados/")
+  ) {
     const id = Number(caminho.split("/")[2]);
 
     const chamadoEncontrado = chamados.find(
@@ -63,7 +114,7 @@ const servidor = http.createServer((req, res) => {
         "Content-Type": "application/json; charset=utf-8",
       });
 
-      res.end(JSON.stringify(chamadoEncontrado));
+      res.end(JSON.stringify(chamadoEncontrado, null, 2));
 
     } else {
       res.writeHead(404, {
